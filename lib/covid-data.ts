@@ -8,8 +8,10 @@ export type Columns = {
   confirmed: string;
   deaths: string;
   recovered: string;
-  administrative_area_level_1: string;
+  population: string;
+  country_name: string;
 };
+
 export function toNumberOrNull(value: string): number | null {
   if (value === "") return null;
   return Number(value);
@@ -20,7 +22,7 @@ let cache: Columns[] | null = null;
 export function loadRows(): Columns[] {
   if (!cache) {
     const file = readFileSync(
-      path.join(process.cwd(), "data", "1.csv"),
+      path.join(process.cwd(), "data", "clean_nine.csv"),
       "utf-8",
     );
     cache = parse(file, { columns: true, skip_empty_lines: true }) as Columns[];

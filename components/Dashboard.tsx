@@ -3,9 +3,10 @@
 import { useState } from "react";
 import CountryPicker from "./CountryPicker";
 import CaseCharts from "./CasesChart";
-import SIRChart from "./SIRChart";
+import SIRChart from "./OutcomesChart";
+import SIRModelChart from "./SIRModelChart";
 
-type View = "cases" | "outcomes";
+type View = "cases" | "outcomes" | "sir";
 
 export default function Dashboard() {
   const [selected, setSelected] = useState("USA");
@@ -38,13 +39,22 @@ export default function Dashboard() {
         >
           Recoveries/Deaths
         </button>
+        <button
+          onClick={() => setView("sir")}
+          style={{
+            fontWeight: view === "sir" ? "bold" : "normal",
+            border: "2px solid #ffffff",
+            margin: "5px",
+            padding: "2px",
+          }}
+        >
+          SIR model
+        </button>
       </div>
 
-      {view === "cases" ? (
-        <CaseCharts selected={selected} />
-      ) : (
-        <SIRChart selected={selected} />
-      )}
+      {view === "cases" && <CaseCharts selected={selected} />}
+      {view === "outcomes" && <SIRChart selected={selected} />}
+      {view === "sir" && <SIRModelChart selected={selected} />}
     </div>
   );
 }

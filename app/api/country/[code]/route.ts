@@ -1,4 +1,5 @@
 import { loadRows, toNumberOrNull } from "@/lib/covid-data";
+import { estimateGrowthRate } from "@/lib/sir";
 
 export async function GET(
   request: Request,
@@ -12,7 +13,11 @@ export async function GET(
   }
 
   return Response.json({
-    country: rows[0].administrative_area_level_1,
+    country: rows[0].country_name,
+    population: toNumberOrNull(rows[0].population),
+    growthRate: estimateGrowthRate(
+      rows.map((r) => toNumberOrNull(r.confirmed)),
+    ),
     rows: rows.map((r) => ({
       date: r.date,
       confirmed: toNumberOrNull(r.confirmed),
