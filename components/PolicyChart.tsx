@@ -82,12 +82,6 @@ export default function PolicyChart({ selected }: Props) {
 
   return (
     <>
-      <p>
-        Real data, not a simulation. Spread rate (β) is estimated from how fast
-        new cases were growing, using γ = 0.1. Policy is the government
-        stringency index (0 to 100).
-      </p>
-
       <Line
         data={{
           labels: data.points.map((p) => p.date),
