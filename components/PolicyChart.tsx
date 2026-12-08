@@ -180,7 +180,8 @@ export default function PolicyChart({ selected }: Props) {
       </table>
       <p style={{ marginTop: "12px" }}>
         How to read this: r goes from −1 to +1. Negative r means policy was
-        stricter so spread was slower, positive is the opposite.
+        stricter so spread was slower, positive is the opposite. (Pearson r
+        model was used to find the r with x as the Stringency and y is β)
       </p>
     </>
   );
