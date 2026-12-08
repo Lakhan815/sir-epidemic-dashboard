@@ -1,4 +1,4 @@
-import { loadRows } from "@/lib/covid-data";
+import { loadRows, displayName } from "@/lib/covid-data";
 
 const ALLOWED = new Set([
   "USA",
@@ -12,13 +12,6 @@ const ALLOWED = new Set([
   "KOR",
 ]);
 
-const DISPLAY_NAMES: Record<string, string> = {
-  USA: "America",
-  GBR: "England",
-  KOR: "South Korea",
-  RUS: "Russia",
-};
-
 export async function GET() {
   const countries = new Map<string, string>();
 
@@ -26,7 +19,7 @@ export async function GET() {
     if (ALLOWED.has(row.iso_alpha_3) && !countries.has(row.iso_alpha_3)) {
       countries.set(
         row.iso_alpha_3,
-        DISPLAY_NAMES[row.iso_alpha_3] ?? row.country_name,
+        displayName(row.iso_alpha_3, row.country_name),
       );
     }
   }

@@ -9,6 +9,7 @@ export type Columns = {
   deaths: string;
   recovered: string;
   population: string;
+  stringency_index: string;
   country_name: string;
 };
 
@@ -28,4 +29,15 @@ export function loadRows(): Columns[] {
     cache = parse(file, { columns: true, skip_empty_lines: true }) as Columns[];
   }
   return cache;
+}
+
+const DISPLAY_NAMES: Record<string, string> = {
+  USA: "America",
+  GBR: "England",
+  KOR: "South Korea",
+  RUS: "Russia",
+};
+
+export function displayName(code: string, fallback: string): string {
+  return DISPLAY_NAMES[code] ?? fallback;
 }

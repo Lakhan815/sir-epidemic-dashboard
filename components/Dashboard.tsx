@@ -5,8 +5,9 @@ import CountryPicker from "./CountryPicker";
 import CaseCharts from "./CasesChart";
 import SIRChart from "./OutcomesChart";
 import SIRModelChart from "./SIRModelChart";
+import PolicyChart from "./PolicyChart";
 
-type View = "cases" | "outcomes" | "sir";
+type View = "cases" | "outcomes" | "sir" | "policy";
 
 export default function Dashboard() {
   const [selected, setSelected] = useState("USA");
@@ -50,11 +51,23 @@ export default function Dashboard() {
         >
           SIR model
         </button>
+        <button
+          onClick={() => setView("policy")}
+          style={{
+            fontWeight: view === "policy" ? "bold" : "normal",
+            border: "2px solid #ffffff",
+            margin: "5px",
+            padding: "2px",
+          }}
+        >
+          Policy vs spread
+        </button>
       </div>
 
       {view === "cases" && <CaseCharts selected={selected} />}
       {view === "outcomes" && <SIRChart selected={selected} />}
       {view === "sir" && <SIRModelChart selected={selected} />}
+      {view === "policy" && <PolicyChart selected={selected} />}
     </div>
   );
 }

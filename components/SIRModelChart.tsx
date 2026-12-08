@@ -104,7 +104,7 @@ export default function SIRModelChart({ selected }: Props) {
               pointRadius: markDay,
             },
             {
-              label: "Removed",
+              label: "Recovered",
               data: points.map((p) => asPercent(p.R)),
               borderColor: "#4ade80",
               backgroundColor: "#4ade80",
@@ -139,7 +139,7 @@ export default function SIRModelChart({ selected }: Props) {
         </label>
         <p data-testid="sir-readout">
           Susceptible: {formatPeople(current.S)} · Infected:{" "}
-          {formatPeople(current.I)} · Removed: {formatPeople(current.R)}
+          {formatPeople(current.I)} · Recovered: {formatPeople(current.R)}
         </p>
       </div>
     </>
