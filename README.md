@@ -14,6 +14,12 @@ A dashboard showing how COVID-19 spread in nine countries, and whether governmen
 
 Each window starts from the observed S, I and R on its first day. β and γ are then fit by least squares so the model's total cases match reported cases on a log scale. A new window starts each day. The S, I and R graphs show back-to-back windows, while β, γ and R₀ show every window.
 
+## Jupyter notebook
+
+**The Jupyter notebook is in the [`data/`](data/) folder: [`data/CovidModeling.ipynb`](data/CovidModeling.ipynb).**
+
+It contains the data cleaning, the SIR model fitting, the 14-day sliding window analysis and the graphs for individual countries.
+
 ## Running it
 
 You need Node.js and Git.
