@@ -48,19 +48,21 @@ export default function CaseCharts({ selected }: Props) {
   const values = data.rows.map((r) => r.confirmed);
 
   return (
-    <Line
-      data={{
-        labels,
-        datasets: [
-          {
-            label: `Confirmed cases: ${data.country}`,
-            data: values,
-            borderColor: "#4ade80",
-            borderWidth: 2,
-            pointRadius: 0,
-          },
-        ],
-      }}
-    />
+    <main>
+      <Line
+        data={{
+          labels,
+          datasets: [
+            {
+              label: `Confirmed cases: ${data.country}`,
+              data: values,
+              borderColor: "#4ade80",
+              borderWidth: 2,
+              pointRadius: 0,
+            },
+          ],
+        }}
+      />
+    </main>
   );
 }

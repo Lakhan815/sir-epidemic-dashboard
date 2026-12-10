@@ -11,6 +11,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { lagCorrelation } from "@/lib/policy";
 
 ChartJS.register(
   CategoryScale,
@@ -66,9 +67,23 @@ export default function PolicyChart({ selected }: Props) {
       .then((result: SummaryRow[]) => setSummary(result));
   }, []);
 
+  const [start, setStart] = useState(0);
+  const [lag, setLag] = useState(14);
   if (data === null) {
     return <p>Loading...</p>;
   }
+  const WINDOW = 14;
+  const windows = Array.from(
+    { length: Math.floor(data.points.length / WINDOW) },
+    (_, i) =>
+      lagCorrelation(data.points, lag, i * WINDOW, (i + 1) * WINDOW, 10),
+  );
+  const index = Math.min(start, windows.length - 1);
+  const valid = windows.flatMap((w) => (w.r === null ? [] : [w.r]));
+  const typical = valid.length
+    ? valid.reduce((a, b) => a + b, 0) / valid.length
+    : null;
+  const overall = data.correlations.find((c) => c.lag === lag)?.r ?? null;
 
   const lags = data.correlations.map((c) => c.lag);
   const average = lags.map((_, i) => {
@@ -120,6 +135,35 @@ export default function PolicyChart({ selected }: Props) {
           },
         }}
       />
+      <div style={{ marginTop: "12px" }}>
+        <label>
+          Policy lag:{" "}
+          <select value={lag} onChange={(e) => setLag(Number(e.target.value))}>
+            {lags.map((l) => (
+              <option key={l} value={l}>
+                {l} days
+              </option>
+            ))}
+          </select>
+        </label>
+        <input
+          type="range"
+          min={0}
+          max={windows.length - 1}
+          value={index}
+          onChange={(e) => setStart(Number(e.target.value))}
+          style={{ width: "100%" }}
+        />
+        <p>
+          {data.points[index * WINDOW]?.date} to{" "}
+          {data.points[index * WINDOW + WINDOW - 1]?.date}: r ={" "}
+          {fmt(windows[index]?.r ?? null)}
+        </p>
+        <p>
+          Overall r = {fmt(overall)} · Average 2-week Pearson r = {fmt(typical)}{" "}
+          ({valid.length} of {windows.length} windows usable)
+        </p>
+      </div>
 
       <h3 style={{ marginTop: "16px" }}>{data.country}</h3>
       <ul data-testid="policy-correlations">
@@ -174,8 +218,9 @@ export default function PolicyChart({ selected }: Props) {
       </table>
       <p style={{ marginTop: "12px" }}>
         How to read this: r goes from −1 to +1. Negative r means policy was
-        stricter so spread was slower, positive is the opposite. (Pearson r
-        model was used to find the r with x as the Stringency and y is β)
+        stricter so spread was slower, positive is the opposite, 0 means no
+        correlation. (Pearson r model was used to find the r with x as the
+        Stringency and y is β)
       </p>
     </>
   );

@@ -52,10 +52,13 @@ export function buildPolicySeries(
 export function lagCorrelation(
   points: PolicyPoint[],
   lag: number,
+  from = 0,
+  to = points.length,
+  minN = 30,
 ): Correlation {
   const xs: number[] = [];
   const ys: number[] = [];
-  for (let i = lag; i < points.length; i++) {
+  for (let i = Math.max(lag, from); i < Math.min(to, points.length); i++) {
     const x = points[i - lag].stringency;
     const y = points[i].beta;
     if (x !== null && y !== null) {
@@ -65,7 +68,8 @@ export function lagCorrelation(
   }
 
   const n = xs.length;
-  if (n < 30) return { lag, r: null, n };
+  if (n < minN) return { lag, r: null, n };
+  if (new Set(xs).size === 1) return { lag, r: null, n };
 
   const meanX = xs.reduce((a, b) => a + b, 0) / n;
   const meanY = ys.reduce((a, b) => a + b, 0) / n;

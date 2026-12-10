@@ -76,6 +76,11 @@ export default function SIRModelChart({ selected }: Props) {
   const current = points[day];
   const markDay = (ctx: { dataIndex: number }) =>
     ctx.dataIndex === day ? 6 : 0;
+  const pointStyle = {
+    pointRadius: markDay,
+    pointHitRadius: markDay,
+    pointHoverRadius: 8,
+  };
 
   return (
     <>
@@ -93,7 +98,7 @@ export default function SIRModelChart({ selected }: Props) {
               borderColor: "#60a5fa",
               backgroundColor: "#60a5fa",
               borderWidth: 2,
-              pointRadius: markDay,
+              ...pointStyle,
             },
             {
               label: "Infected",
@@ -101,7 +106,7 @@ export default function SIRModelChart({ selected }: Props) {
               borderColor: "#f87171",
               backgroundColor: "#f87171",
               borderWidth: 2,
-              pointRadius: markDay,
+              ...pointStyle,
             },
             {
               label: "Recovered",
@@ -109,11 +114,23 @@ export default function SIRModelChart({ selected }: Props) {
               borderColor: "#4ade80",
               backgroundColor: "#4ade80",
               borderWidth: 2,
-              pointRadius: markDay,
+              ...pointStyle,
             },
           ],
         }}
         options={{
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: (items) => `Day ${items[0].label}`,
+                label: (ctx) => {
+                  const percent = Number(ctx.parsed.y);
+                  const people = (percent / 100) * population;
+                  return `${ctx.dataset.label}: ${formatPeople(people)} (${percent.toFixed(2)}% chance)`;
+                },
+              },
+            },
+          },
           scales: {
             x: {
               title: { display: true, text: "Days since first case" },
