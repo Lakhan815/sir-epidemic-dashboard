@@ -10,6 +10,8 @@ import {
   Title,
   Tooltip,
   Legend,
+  type Plugin,
+  type ChartType,
 } from "chart.js";
 import { lagCorrelation } from "@/lib/policy";
 
@@ -50,6 +52,28 @@ function describe(r: number | null) {
 }
 
 const fmt = (r: number | null) => (r === null ? "–" : r.toFixed(2));
+
+declare module "chart.js" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface PluginOptionsByType<TType extends ChartType> {
+    windowHighlight?: { from: number; to: number };
+  }
+}
+
+const windowHighlight: Plugin<"line"> = {
+  id: "windowHighlight",
+  beforeDatasetsDraw(chart, _args, options) {
+    const { from, to } = options as { from: number; to: number };
+    const { ctx, chartArea, scales } = chart;
+    const left = scales.x.getPixelForValue(from);
+    const right = scales.x.getPixelForValue(to);
+
+    ctx.save();
+    ctx.fillStyle = "rgba(250, 204, 21, 0.35)";
+    ctx.fillRect(left, chartArea.top, right - left, chartArea.height);
+    ctx.restore();
+  },
+};
 
 export default function PolicyChart({ selected }: Props) {
   const [data, setData] = useState<PolicyData | null>(null);
@@ -98,6 +122,7 @@ export default function PolicyChart({ selected }: Props) {
   return (
     <>
       <Line
+        plugins={[windowHighlight]}
         data={{
           labels: data.points.map((p) => p.date),
           datasets: [
@@ -122,6 +147,12 @@ export default function PolicyChart({ selected }: Props) {
           ],
         }}
         options={{
+          plugins: {
+            windowHighlight: {
+              from: index * WINDOW,
+              to: index * WINDOW + WINDOW - 1,
+            },
+          },
           scales: {
             x: { ticks: { maxTicksLimit: 10 } },
             y: { title: { display: true, text: "Spread rate β" } },
