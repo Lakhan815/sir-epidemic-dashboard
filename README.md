@@ -1,23 +1,32 @@
-**Jupyter Notebook can be found in the Data folder**
+# SIR Epidemic Dashboard
 
-in order to use:
-Have Node.js and Git downloaded
+A dashboard showing how COVID-19 spread in nine countries, and whether government policies went along with changes in that spread.
 
-run: git clone https://github.com/Lakhan815/sir-epidemic-dashboard
-then: cd sir-epidemic-dashboard
+## What's in the dashboard
 
-run: npm install
+- **Confirmed cases:** total reported cases over time.
+- **Recoveries/Deaths:** reported outcomes.
+- **SIR model:** a simulation of Susceptible, Infected and Recovered people.
+- **Policy vs spread:** Pearson r between policy stringency and estimated β, with time lags and 2-week windows.
+- **Rolling SIR:** the SIR model refit on 14-day windows.
 
-then: npm run dev
-finally: open http://localhost:3000/ on ur browswer
+## How the rolling SIR works
 
-This project investigates how COVID-19 spreads throughout a country by monitoring various factors such as the country’s susceptible, infected, and recovered rates.
+Each window starts from the observed S, I and R on its first day. β and γ are then fit by least squares so the model's total cases match reported cases on a log scale. A new window starts each day. The S, I and R graphs show back-to-back windows, while β, γ and R₀ show every window.
 
-Our data fits the SIR(Susceptible/Infected/Recovered) Epidemic model with these key parameters: 
-Reproductive ratio R₀ (amount of people one infected person infects)
-Transmission probability β (chance a person gets infected when meeting with an infected person)
-Recovery rate γ (the proportion of infected people that recover daily)
+## Running it
 
+You need Node.js and Git.
 
-Put together, these parameters help build an epidemic curve, which lets us see peaks in the disease, understand how transmission works, and how recovery works which is done so through the lens of government policies and their effects on these parameters
+```bash
+git clone https://github.com/Lakhan815/sir-epidemic-dashboard
+cd sir-epidemic-dashboard
+npm install
+npm run dev
+```
 
+Then open http://localhost:3000 in your browser.
+
+## Data and limitations
+
+Data comes from the [COVID-19 Data Hub](https://covid19datahub.io). Reporting differs between countries, and missing recovery data affects the SIR estimates. A correlation does not show that a policy caused a change.
