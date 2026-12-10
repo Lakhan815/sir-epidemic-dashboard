@@ -6,8 +6,9 @@ import CaseCharts from "./CasesChart";
 import SIRChart from "./OutcomesChart";
 import SIRModelChart from "./SIRModelChart";
 import PolicyChart from "./PolicyChart";
+import RollingChart from "./RollingChart";
 
-type View = "cases" | "outcomes" | "sir" | "policy";
+type View = "cases" | "outcomes" | "sir" | "policy" | "rolling";
 
 export default function Dashboard() {
   const [selected, setSelected] = useState("USA");
@@ -76,12 +77,24 @@ export default function Dashboard() {
         >
           Policy vs spread
         </button>
+        <button
+          onClick={() => setView("rolling")}
+          style={{
+            fontWeight: view === "rolling" ? "bold" : "normal",
+            border: "2px solid #ffffff",
+            margin: "5px",
+            padding: "2px",
+          }}
+        >
+          Rolling SIR
+        </button>
       </div>
 
       {view === "cases" && <CaseCharts selected={selected} />}
       {view === "outcomes" && <SIRChart selected={selected} />}
       {view === "sir" && <SIRModelChart selected={selected} />}
       {view === "policy" && <PolicyChart selected={selected} />}
+      {view === "rolling" && <RollingChart selected={selected} />}
     </div>
   );
 }
