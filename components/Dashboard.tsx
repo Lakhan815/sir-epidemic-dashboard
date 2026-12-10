@@ -22,7 +22,7 @@ export default function Dashboard() {
           <p>
             We want to make it easy for anyone to understand how COVID-19 spread
             in nine countries. We find that through the
-            <b>S</b>(Susceptible)/<b>I</b>(Infected)/<b>R</b>(Recovered) index,
+            <b> S</b>(Susceptible)/<b>I</b>(Infected)/<b>R</b>(Recovered) index,
             which shows the rate at which disease spreads in any of the
             countries. We also investigate if polciies do affect the rate at
             which disease spreads.
